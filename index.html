@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #14b8a6;
+            --text-dark: #0f172a;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero .role {
+            font-size: 1.75rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .hero .bio {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            max-width: 700px;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 0.8s ease 0.6s backwards;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 16px;
+            transition: all 0.4s ease;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .skill-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: var(--bg-light);
+        }
+
+        .skill-card:nth-child(1) .skill-icon {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(99, 102, 241, 0.05) 100%);
+        }
+
+        .skill-card:nth-child(2) .skill-icon {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.2) 0%, rgba(236, 72, 153, 0.05) 100%);
+        }
+
+        .skill-card:nth-child(3) .skill-icon {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.2) 0%, rgba(20, 184, 166, 0.05) 100%);
+        }
+
+        .skill-card:nth-child(4) .skill-icon {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(245, 158, 11, 0.05) 100%);
+        }
+
+        .skill-card:nth-child(5) .skill-icon {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(139, 92, 246, 0.05) 100%);
+        }
+
+        .skill-card:nth-child(6) .skill-icon {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.05) 100%);
+        }
+
+        .skill-card h3 {
+            font-size: 1.375rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .skill-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .experience-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 40px;
+            bottom: -40px;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 16px;
+            flex: 1;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateX(8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-date {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .timeline-company {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .timeline-description {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            height: 200px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card:nth-child(1) .project-image {
+            background: var(--gradient-1);
+        }
+
+        .project-card:nth-child(2) .project-image {
+            background: var(--gradient-2);
+        }
+
+        .project-card:nth-child(3) .project-image {
+            background: var(--gradient-3);
+        }
+
+        .project-card:nth-child(4) .project-image {
+            background: var(--gradient-4);
+        }
+
+        .project-card:nth-child(5) .project-image {
+            background: var(--gradient-1);
+        }
+
+        .project-card:nth-child(6) .project-image {
+            background: var(--gradient-2);
+        }
+
+        .project-content {
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .project-card .description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            flex: 1;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            padding: 0.375rem 0.875rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-link:hover {
+            color: var(--primary-dark);
+            transform: translateX(4px);
+        }
+
+        .testimonials-section {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 4rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .testimonial-quote {
+            font-size: 3rem;
+            color: var(--primary);
+            opacity: 0.2;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .testimonial-info h4 {
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-info p {
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+
+        .contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-intro {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-method {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .contact-method:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+
+        .contact-method:nth-child(2) .contact-icon {
+            background: var(--gradient-2);
+        }
+
+        .contact-method h3 {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .contact-method a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s ease;
+        }
+
+        .contact-method a:hover {
+            opacity: 0.7;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .role {
+                font-size: 1.25rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .skills-grid,
+            .projects-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .timeline-item {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        const portfolioData = {
+            name: "Alex Rivera",
+            role: "Full Stack Developer & UI/UX Designer",
+            bio: "Passionate developer with 5+ years of experience building modern web applications. I specialize in creating elegant solutions to complex problems and turning ideas into reality through clean, maintainable code. My mission is to craft digital experiences that users love and businesses need.",
+            email: "alex.rivera@example.com",
+            ctaPrimary: "View My Work",
+            ctaSecondary: "Get In Touch",
+            stats: [
+                { number: "50+", label: "Projects Completed" },
+                { number: "5+", label: "Years Experience" },
+                { number: "30+", label: "Happy Clients" },
+                { number: "98%", label: "Client Satisfaction" }
+            ],
+            skills: [
+                {
+                    icon: "⚛️",
+                    title: "Frontend Development",
+                    description: "Building responsive and interactive user interfaces with React, Vue.js, TypeScript, and modern CSS frameworks. Expertise in performance optimization and accessibility."
+                },
+                {
+                    icon: "⚙️",
+                    title: "Backend Development",
+                    description: "Developing robust server-side applications with Node.js, Python, and Go. Experienced in designing RESTful APIs, GraphQL endpoints, and microservices architecture."
+                },
+                {
+                    icon: "🗄️",
+                    title: "Database Design",
+                    description: "Proficient in both SQL and NoSQL databases including PostgreSQL, MongoDB, and Redis. Skilled in data modeling, optimization, and scaling strategies."
+                },
+                {
+                    icon: "☁️",
+                    title: "Cloud & DevOps",
+                    description: "Deploying and managing applications on AWS, Google Cloud, and Azure. Experience with Docker, Kubernetes, CI/CD pipelines, and infrastructure as code."
+                },
+                {
+                    icon: "🎨",
+                    title: "UI/UX Design",
+                    description: "Creating beautiful and intuitive user experiences with Figma and Adobe XD. Conducting user research, prototyping, and ensuring design system consistency."
+                },
+                {
+                    icon: "📱",
+                    title: "Mobile Development",
+                    description: "Building cross-platform mobile applications with React Native and Flutter. Focus on native performance and platform-specific design patterns."
+                }
+            ],
+            experience: [
+                {
+                    date: "2022 - Present",
+                    title: "Senior Full Stack Developer",
+                    company: "TechCorp Solutions",
+                    description: "Leading development of enterprise-level applications, mentoring junior developers, and architecting scalable solutions for Fortune 500 clients."
+                },
+                {
+                    date: "2020 - 2022",
+                    title: "Full Stack Developer",
+                    company: "Innovation Labs",
+                    description: "Developed and maintained multiple web applications, implemented CI/CD pipelines, and improved application performance by 40%."
+                },
+                {
+                    date: "2019 - 2020",
+                    title: "Frontend Developer",
+                    company: "Digital Agency Pro",
+                    description: "Created responsive websites and web applications for various clients, focusing on user experience and modern design principles."
+                }
+            ],
+            projects: [
+                {
+                    emoji: "🛒",
+                    title: "E-Commerce Platform",
+                    description: "A full-featured online marketplace with real-time inventory management, secure payment processing, personalized recommendations, and admin dashboard. Handles 100K+ daily users.",
+                    techStack: ["React", "Node.js", "PostgreSQL", "Redis", "Stripe", "AWS"],
+                    liveUrl: "https://example.com",
+                    githubUrl: "https://github.com/example/project"
+                },
+                {
+                    emoji: "📋",
+                    title: "Task Management App",
+                    description: "Collaborative productivity tool featuring real-time updates, team workspaces, advanced project tracking, time tracking, and integrations with popular tools like Slack and Google Calendar.",
+                    techStack: ["Vue.js", "Firebase", "TypeScript", "Tailwind CSS", "WebSocket"],
+                    liveUrl: "https://example.com",
+                    githubUrl: "https://github.com/example/project"
+                },
+                {
+                    emoji: "📊",
+                    title: "Analytics Dashboard",
+                    description: "Data visualization platform that processes millions of data points to provide actionable business insights with interactive charts, custom reports, and AI-powered predictions.",
+                    techStack: ["React", "D3.js", "Python", "FastAPI", "MongoDB", "TensorFlow"],
+                    liveUrl: "https://example.com",
+                    githubUrl: "https://github.com/example/project"
+                },
+                {
+                    emoji: "💬",
+                    title: "Real-Time Chat Application",
+                    description: "Scalable messaging platform with end-to-end encryption, file sharing, video calls, group chats, and custom emoji support. Built to handle 10K+ concurrent users.",
+                    techStack: ["React", "Socket.io", "Node.js", "MongoDB", "WebRTC", "Docker"],
+                    liveUrl: "https://example.com",
+                    githubUrl: "https://github.com/example/project"
+                },
+                {
+                    emoji: "🏥",
+                    title: "Healthcare Management System",
+                    description: "HIPAA-compliant patient management system with appointment scheduling, electronic health records, telemedicine integration, and billing automation.",
+                    techStack: ["Angular", "Spring Boot", "MySQL", "Kubernetes", "FHIR"],
+                    liveUrl: "https://example.com",
+                    githubUrl: "https://github.com/example/project"
+                },
+                {
+                    emoji: "🎓",
+                    title: "Online Learning Platform",
+                    description: "Interactive e-learning platform with video streaming, live classes, quizzes, progress tracking, certificates, and AI-powered course recommendations.",
+                    techStack: ["Next.js", "Python", "PostgreSQL", "AWS", "OpenAI API"],
+                    liveUrl: "https://example.com",
+                    githubUrl: "https://github.com/example/project"
+                }
+            ],
+            testimonials: [
+                {
+                    text: "Alex transformed our vision into reality. The e-commerce platform they built exceeded all expectations and has driven a 200% increase in our online sales.",
+                    author: "Sarah Johnson",
+                    position: "CEO at RetailMax",
+                    initial: "S"
+                },
+                {
+                    text: "Working with Alex was a pleasure. Their technical expertise and attention to detail resulted in a product that our users absolutely love.",
+                    author: "Michael Chen",
+                    position: "Product Manager at TechStart",
+                    initial: "M"
+                },
+                {
+                    text: "Not only is Alex an exceptional developer, but they also bring creative solutions to complex problems. Highly recommend!",
+                    author: "Emily Rodriguez",
+                    position: "CTO at InnovateCo",
+                    initial: "E"
+                }
+            ],
+            contact: {
+                intro: "I'm always interested in hearing about new projects and opportunities. Whether you have a question or just want to say hi, feel free to reach out!",
+                methods: [
+                    {
+                        icon: "✉️",
+                        title: "Email",
+                        value: "alex.rivera@example.com",
+                        link: "mailto:alex.rivera@example.com"
+                    },
+                    {
+                        icon: "📱",
+                        title: "Phone",
+                        value: "+1 (555) 123-4567",
+                        link: "tel:+15551234567"
+                    }
+                ]
+            },
+            social: [
+                { name: "GH", title: "GitHub", url: "https://github.com/example" },
+                { name: "LI", title: "LinkedIn", url: "https://linkedin.com/in/example" },
+                { name: "TW", title: "Twitter", url: "https://twitter.com/example" },
+                { name: "DR", title: "Dribbble", url: "https://dribbble.com/example" },
+                { name: "MD", title: "Medium", url: "https://medium.com/@example" }
+            ],
+            footerText: "Handcrafted with passion. No frameworks needed.",
+            footerLinks: [
+                { text: "About", href: "#about" },
+                { text: "Skills", href: "#skills" },
+                { text: "Projects", href: "#projects" },
+                { text: "Contact", href: "#contact" }
+            ]
+        };
+
+        function renderHeader() {
+            const header = document.createElement('header');
+            const nav = document.createElement('nav');
+
+            const logo = document.createElement('div');
+            logo.className = 'logo';
+            logo.textContent = portfolioData.name;
+
+            const ul = document.createElement('ul');
+            ul.className = 'nav-links';
+
+            const navItems = [
+                { text: 'About', href: '#about' },
+                { text: 'Skills', href: '#skills' },
+                { text: 'Experience', href: '#experience' },
+                { text: 'Projects', href: '#projects' },
+                { text: 'Contact', href: '#contact' }
+            ];
+
+            navItems.forEach(item => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = item.href;
+                a.textContent = item.text;
+                a.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.querySelector(item.href).scrollIntoView({ behavior: 'smooth' });
+                });
+                li.appendChild(a);
+                ul.appendChild(li);
+            });
+
+            nav.appendChild(logo);
+            nav.appendChild(ul);
+            header.appendChild(nav);
+            document.body.appendChild(header);
+        }
+
+        function renderAbout() {
+            const section = document.createElement('section');
+            section.id = 'about';
+            section.className = 'hero';
+
+            const h1 = document.createElement('h1');
+            h1.textContent = portfolioData.name;
+
+            const role = document.createElement('div');
+            role.className = 'role';
+            role.textContent = portfolioData.role;
+
+            const bio = document.createElement('p');
+            bio.className = 'bio';
+            bio.textContent = portfolioData.bio;
+
+            const ctaContainer = document.createElement('div');
+            ctaContainer.className = 'hero-cta';
+
+            const btnPrimary = document.createElement('a');
+            btnPrimary.href = '#projects';
+            btnPrimary.className = 'btn btn-primary';
+            btnPrimary.textContent = portfolioData.ctaPrimary;
+            btnPrimary.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelector('#projects').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            const btnSecondary = document.createElement('a');
+            btnSecondary.href = '#contact';
+            btnSecondary.className = 'btn btn-secondary';
+            btnSecondary.textContent = portfolioData.ctaSecondary;
+            btnSecondary.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            ctaContainer.appendChild(btnPrimary);
+            ctaContainer.appendChild(btnSecondary);
+
+            section.appendChild(h1);
+            section.appendChild(role);
+            section.appendChild(bio);
+            section.appendChild(ctaContainer);
+            document.body.appendChild(section);
+        }
+
+        function renderStats() {
+            const section = document.createElement('section');
+            section.style.paddingTop = '0';
+
+            const grid = document.createElement('div');
+            grid.className = 'stats-grid';
+
+            portfolioData.stats.forEach(stat => {
+                const card = document.createElement('div');
+                card.className = 'stat-card';
+
+                const number = document.createElement('div');
+                number.className = 'stat-number';
+                number.textContent = stat.number;
+
+                const label = document.createElement('div');
+                label.className = 'stat-label';
+                label.textContent = stat.label;
+
+                card.appendChild(number);
+                card.appendChild(label);
+                grid.appendChild(card);
+            });
+
+            section.appendChild(grid);
+            document.body.appendChild(section);
+        }
+
+        function renderSkills() {
+            const section = document.createElement('section');
+            section.id = 'skills';
+
+            const header = document.createElement('div');
+            header.className = 'section-header';
+
+            const h2 = document.createElement('h2');
+            h2.textContent = 'Skills & Expertise';
+
+            const subtitle = document.createElement('p');
+            subtitle.className = 'section-subtitle';
+            subtitle.textContent = 'A comprehensive toolkit for building modern web applications';
+
+            header.appendChild(h2);
+            header.appendChild(subtitle);
+            section.appendChild(header);
+
+            const grid = document.createElement('div');
+            grid.className = 'skills-grid';
+
+            portfolioData.skills.forEach(skill => {
+                const card = document.createElement('div');
+                card.className = 'skill-card';
+
+                const icon = document.createElement('div');
+                icon.className = 'skill-icon';
+                icon.textContent = skill.icon;
+
+                const h3 = document.createElement('h3');
+                h3.textContent = skill.title;
+
+                const p = document.createElement('p');
+                p.textContent = skill.description;
+
+                card.appendChild(icon);
+                card.appendChild(h3);
+                card.appendChild(p);
+                grid.appendChild(card);
+            });
+
+            section.appendChild(grid);
+            document.body.appendChild(section);
+        }
+
+        function renderExperience() {
+            const section = document.createElement('section');
+            section.id = 'experience';
+
+            const header = document.createElement('div');
+            header.className = 'section-header';
+
+            const h2 = document.createElement('h2');
+            h2.textContent = 'Work Experience';
+
+            const subtitle = document.createElement('p');
+            subtitle.className = 'section-subtitle';
+            subtitle.textContent = 'My professional journey and career highlights';
+
+            header.appendChild(h2);
+            header.appendChild(subtitle);
+            section.appendChild(header);
+
+            const timeline = document.createElement('div');
+            timeline.className = 'experience-timeline';
+
+            portfolioData.experience.forEach((exp, index) => {
+                const item = document.createElement('div');
+                item.className = 'timeline-item';
+
+                const dot = document.createElement('div');
+                dot.className = 'timeline-dot';
+                dot.textContent = index + 1;
+
+                const content = document.createElement('div');
+                content.className = 'timeline-content';
+
+                const date = document.createElement('div');
+                date.className = 'timeline-date';
+                date.textContent = exp.date;
+
+                const title = document.createElement('div');
+                title.className = 'timeline-title';
+                title.textContent = exp.title;
+
+                const company = document.createElement('div');
+                company.className = 'timeline-company';
+                company.textContent = exp.company;
+
+                const description = document.createElement('div');
+                description.className = 'timeline-description';
+                description.textContent = exp.description;
+
+                content.appendChild(date);
+                content.appendChild(title);
+                content.appendChild(company);
+                content.appendChild(description);
+
+                item.appendChild(dot);
+                item.appendChild(content);
+                timeline.appendChild(item);
+            });
+
+            section.appendChild(timeline);
+            document.body.appendChild(section);
+        }
+
+        function renderProjects() {
+            const section = document.createElement('section');
+            section.id = 'projects';
+
+            const header = document.createElement('div');
+            header.className = 'section-header';
+
+            const h2 = document.createElement('h2');
+            h2.textContent = 'Featured Projects';
+
+            const subtitle = document.createElement('p');
+            subtitle.className = 'section-subtitle';
+            subtitle.textContent = 'A selection of my recent work and side projects';
+
+            header.appendChild(h2);
+            header.appendChild(subtitle);
+            section.appendChild(header);
+
+            const grid = document.createElement('div');
+            grid.className = 'projects-grid';
+
+            portfolioData.projects.forEach(project => {
+                const card = document.createElement('div');
+                card.className = 'project-card';
+
+                const image = document.createElement('div');
+                image.className = 'project-image';
+                image.textContent = project.emoji;
+
+                const content = document.createElement('div');
+                content.className = 'project-content';
+
+                const h3 = document.createElement('h3');
+                h3.textContent = project.title;
+
+                const description = document.createElement('p');
+                description.className = 'description';
+                description.textContent = project.description;
+
+                const techStack = document.createElement('div');
+                techStack.className = 'tech-stack';
+                project.techStack.forEach(tech => {
+                    const tag = document.createElement('span');
+                    tag.className = 'tech-tag';
+                    tag.textContent = tech;
+                    techStack.appendChild(tag);
+                });
+
+                const links = document.createElement('div');
+                links.className = 'project-links';
+
+                const liveLink = document.createElement('a');
+                liveLink.href = project.liveUrl;
+                liveLink.className = 'project-link';
+                liveLink.textContent = 'Live Demo →';
+                liveLink.target = '_blank';
+                liveLink.rel = 'noopener noreferrer';
+
+                const githubLink = document.createElement('a');
+                githubLink.href = project.githubUrl;
+                githubLink.className = 'project-link';
+                githubLink.textContent = 'GitHub →';
+                githubLink.target = '_blank';
+                githubLink.rel = 'noopener noreferrer';
+
+                links.appendChild(liveLink);
+                links.appendChild(githubLink);
+
+                content.appendChild(h3);
+                content.appendChild(description);
+                content.appendChild(techStack);
+                content.appendChild(links);
+
+                card.appendChild(image);
+                card.appendChild(content);
+                grid.appendChild(card);
+            });
+
+            section.appendChild(grid);
+            document.body.appendChild(section);
+        }
+
+        function renderTestimonials() {
+            const section = document.createElement('section');
+            section.style.paddingTop = '0';
+
+            const container = document.createElement('div');
+            container.className = 'testimonials-section';
+
+            const header = document.createElement('div');
+            header.className = 'section-header';
+
+            const h2 = document.createElement('h2');
+            h2.textContent = 'Client Testimonials';
+
+            const subtitle = document.createElement('p');
+            subtitle.className = 'section-subtitle';
+            subtitle.textContent = 'What clients say about working with me';
+
+            header.appendChild(h2);
+            header.appendChild(subtitle);
+            container.appendChild(header);
+
+            const grid = document.createElement('div');
+            grid.className = 'testimonials-grid';
+
+            portfolioData.testimonials.forEach(testimonial => {
+                const card = document.createElement('div');
+                card.className = 'testimonial-card';
+
+                const quote = document.createElement('div');
+                quote.className = 'testimonial-quote';
+                quote.textContent = '"';
+
+                const text = document.createElement('p');
+                text.className = 'testimonial-text';
+                text.textContent = testimonial.text;
+
+                const author = document.createElement('div');
+                author.className = 'testimonial-author';
+
+                const avatar = document.createElement('div');
+                avatar.className = 'testimonial-avatar';
+                avatar.textContent = testimonial.initial;
+
+                const info = document.createElement('div');
+                info.className = 'testimonial-info';
+
+                const name = document.createElement('h4');
+                name.textContent = testimonial.author;
+
+                const position = document.createElement('p');
+                position.textContent = testimonial.position;
+
+                info.appendChild(name);
+                info.appendChild(position);
+                author.appendChild(avatar);
+                author.appendChild(info);
+
+                card.appendChild(quote);
+                card.appendChild(text);
+                card.appendChild(author);
+                grid.appendChild(card);
+            });
+
+            container.appendChild(grid);
+            section.appendChild(container);
+            document.body.appendChild(section);
+        }
+
+        function renderContact() {
+            const section = document.createElement('section');
+            section.id = 'contact';
+
+            const header = document.createElement('div');
+            header.className = 'section-header';
+
+            const h2 = document.createElement('h2');
+            h2.textContent = 'Get In Touch';
+
+            const subtitle = document.createElement('p');
+            subtitle.className = 'section-subtitle';
+            subtitle.textContent = portfolioData.contact.intro;
+
+            header.appendChild(h2);
+            header.appendChild(subtitle);
+            section.appendChild(header);
+
+            const content = document.createElement('div');
+            content.className = 'contact-content';
+
+            const methods = document.createElement('div');
+            methods.className = 'contact-methods';
+
+            portfolioData.contact.methods.forEach(method => {
+                const card = document.createElement('div');
+                card.className = 'contact-method';
+
+                const icon = document.createElement('div');
+                icon.className = 'contact-icon';
+                icon.textContent = method.icon;
+
+                const title = document.createElement('h3');
+                title.textContent = method.title;
+
+                const link = document.createElement('a');
+                link.href = method.link;
+                link.textContent = method.value;
+
+                card.appendChild(icon);
+                card.appendChild(title);
+                card.appendChild(link);
+                methods.appendChild(card);
+            });
+
+            content.appendChild(methods);
+
+            const socialLinks = document.createElement('div');
+            socialLinks.className = 'social-links';
+
+            portfolioData.social.forEach(social => {
+                const link = document.createElement('a');
+                link.href = social.url;
+                link.className = 'social-link';
+                link.textContent = social.name;
+                link.title = social.title;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                socialLinks.appendChild(link);
+            });
+
+            content.appendChild(socialLinks);
+            section.appendChild(content);
+            document.body.appendChild(section);
+        }
+
+        function renderFooter() {
+            const footer = document.createElement('footer');
+            const footerContent = document.createElement('div');
+            footerContent.className = 'footer-content';
+
+            const links = document.createElement('div');
+            links.className = 'footer-links';
+
+            portfolioData.footerLinks.forEach(link => {
+                const a = document.createElement('a');
+                a.href = link.href;
+                a.className = 'footer-link';
+                a.textContent = link.text;
+                a.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.querySelector(link.href).scrollIntoView({ behavior: 'smooth' });
+                });
+                links.appendChild(a);
+            });
+
+            const text = document.createElement('p');
+            text.className = 'footer-text';
+            text.textContent = `© ${new Date().getFullYear()} ${portfolioData.name}. ${portfolioData.footerText}`;
+
+            footerContent.appendChild(links);
+            footerContent.appendChild(text);
+            footer.appendChild(footerContent);
+            document.body.appendChild(footer);
+        }
+
+        function init() {
+            renderHeader();
+            renderAbout();
+            renderStats();
+            renderSkills();
+            renderExperience();
+            renderProjects();
+            renderTestimonials();
+            renderContact();
+            renderFooter();
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+</html>
